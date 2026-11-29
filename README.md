@@ -4,7 +4,7 @@
 
 Fait avec python 3.13
 
-``$ pip install requirements.txt``
+``$ pip install -r requirements.txt``
 
 ## 2. Lancer le jeu avec cette commande
 
