@@ -49,7 +49,6 @@ class Bullet(Entity):
                 # Get the current x cordinate of the spaceship
                 self.position[self.X] = pos_x
                 self.state = "fire"
-                screen.blit(self.load_sprite, (self.position[self.X] + 16, self.position[self.Y] + 10))
 
     def move(self, screen: SurfaceType) -> None:
         """
@@ -58,7 +57,7 @@ class Bullet(Entity):
         :param screen: l'objet écran qui va permettre d'affiche l'image de l'instance Bullet
         """
         if self.state == "fire":
-            screen.blit(self.load_sprite, (self.get_position[self.X] + 30, self.get_position[self.Y] + 40))
+            screen.blit(self.load_sprite, (self.get_position[self.X] + 16, self.get_position[self.Y] + 10))
             self.get_position[self.Y] -= self.get_position_change[self.Y]
 
     def move_limitations(self, limit=800) -> None:
