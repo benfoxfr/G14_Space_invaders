@@ -31,13 +31,11 @@ class Bullet(Entity):
 
         self.state = new_state
 
-    def shoot(self, screen: SurfaceType, pos_x: int, event: Event, sound: str) -> None:
+    def shoot(self, event: Event, sound: str) -> None:
         """
         Tire des bullets lorsque le joueur appuye sur la touche ESPACE
 
-        :param pos_x:  la position en X d'une instance Hero
         :param sound: le son lorsque le héro tire
-        :param screen: l'écran du jeu pour afficher l'image de l'instance Bullet
         :param event:  une action réalisé par le joueur
         """
 
@@ -46,17 +44,17 @@ class Bullet(Entity):
                 bulletSound = mixer.Sound(sound)
                 bulletSound.set_volume(0.4)
                 bulletSound.play()
-                # Get the current x cordinate of the spaceship
-                self.position[self.X] = pos_x
                 self.state = "fire"
 
-    def move(self, screen: SurfaceType) -> None:
+    def move(self, screen: SurfaceType, pos_x: int) -> None:
         """
         Permet à l'instance bullet de se déplacer dans le jeu
 
         :param screen: l'objet écran qui va permettre d'affiche l'image de l'instance Bullet
+        :param pos_x: Position en X du héro
         """
         if self.state == "fire":
+            self.position[self.X] = pos_x
             screen.blit(self.load_sprite, (self.get_position[self.X] + 16, self.get_position[self.Y] + 10))
             self.get_position[self.Y] -= self.get_position_change[self.Y]
 

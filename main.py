@@ -84,7 +84,7 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
             if not is_GameOver:
-                bullets[bullet].shoot(screen, hero.position[X], event, LASER_SOUND)
+                bullets[bullet].shoot(event, LASER_SOUND)
 
             hero.move(event)
 
@@ -127,7 +127,7 @@ def main():
         bullets[bullet].move_limitations()
 
         # Permet de déplacer la balle dans le jeu
-        bullets[bullet].move(screen)
+        bullets[bullet].move(screen, hero.get_position[X])
 
         screen.blit(hero.load_sprite, hero.get_position)
 
