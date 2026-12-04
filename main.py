@@ -89,7 +89,7 @@ def main():
             if not is_game_over:
                 bullets[bullet].shoot(event, LASER_SOUND)
 
-            hero.move(event)
+            hero.move()
 
         # Permet au héro de rester dans le cadre du jeu
         hero.move_limits()

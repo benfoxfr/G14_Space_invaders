@@ -23,21 +23,19 @@ class Hero(Entity):
         elif self.position[self.X] >= limitation:
             self.position[self.X] = limitation
 
-    def move(self, event: Event, speed=5) -> None:
+    def move(self, speed=6) -> None:
         """
         Déplace le héro dans le cadre du jeu
 
-        :param event: l'action réalisée par le héro parmi les suivantes
-        [Aller à droite, Aller à gauche, ne rien faire]
         :param speed: la vitesse par défaut qui est 5 d'une instance Hero
         """
         # La gestion des touches utilisateurs pour se déplacer
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_LEFT:
-                self.position_change[self.X] = -speed
-            if event.key == pygame.K_RIGHT:
-                self.position_change[self.X] = speed
+        keys = pygame.key.get_pressed()
+        move_x = 0
 
-        if event.type == pygame.KEYUP:
-            if event.key == pygame.K_LEFT or event.key == pygame.K_RIGHT:
-                self.position_change[self.X] = 0
+        if keys[pygame.K_LEFT]:
+            move_x -= speed
+        if keys[pygame.K_RIGHT]:
+            move_x += speed
+
+        self.position_change[self.X] = move_x
