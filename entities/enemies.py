@@ -36,9 +36,9 @@ class Enemy(Entity):
         :param volume: Volume du son
         :return: Active le son de mort d'un ennemi et change sa position aléatoirement.
         """
-        explosionSound = mixer.Sound(sound)
-        explosionSound.set_volume(volume)
-        explosionSound.play()
+        explosion_sound = mixer.Sound(sound)
+        explosion_sound.set_volume(volume)
+        explosion_sound.play()
         bullet.set_positionY(position_init)
         bullet.set_state("ready")
         self.position[self.X] = random.randint(0, 736)

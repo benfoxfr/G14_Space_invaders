@@ -7,10 +7,12 @@ from entities.bullet import Bullet
 
 X = 0
 Y = 1
+TICK = 60
+CLOCK = pygame.time.Clock()
 TEXTX = 10
 TEXTY = 10
-VITESSE_BULLET = 10
-VITESSE_ENEMY_MAX = 5
+VITESSE_BULLET = 15
+VITESSE_ENEMY_MAX = 8
 NUM_OF_ENEMIES = 5  # Celui-ci est multiplié par 3, 5 lents, 5 moyens, 5 rapides
 EXPLOSION_SOUND = "./wav/explosion.wav"
 BACKGROUND = "./img/background.png"
@@ -70,12 +72,13 @@ def main():
     # Game Over
     over_font = pygame.font.Font('freesansbold.ttf', 64)
     game_over = over_font.render("GAME OVER", True, (255, 255, 255))
-    is_GameOver = False
+    is_game_over = False
 
     # Boucle de gameplay
     running = True
     while running:
 
+        CLOCK.tick(60)
         # RGB = Red, Green, Blue
         screen.fill((0, 255, 0))
         # Background Image
@@ -83,7 +86,7 @@ def main():
         for i, event in enumerate(pygame.event.get()):
             if event.type == pygame.QUIT:
                 running = False
-            if not is_GameOver:
+            if not is_game_over:
                 bullets[bullet].shoot(event, LASER_SOUND)
 
             hero.move(event)
@@ -100,7 +103,7 @@ def main():
                     enemies[j].set_positionX(2000)
                     hero.set_positionY(1000)
                 screen.blit(game_over, (200, 250))
-                is_GameOver = True
+                is_game_over = True
 
             if enemies[i].get_position_change[X] == 1:
                 enemies[i].move(1)
@@ -112,7 +115,7 @@ def main():
                 enemies[i].move(abs(enemies[i].get_position_change[X]))
 
             # Collision
-            collision = bullets[bullet].isCollision(enemies[i].position)
+            collision = bullets[bullet].is_collision(enemies[i].position)
             if collision:
                 enemies[i].death(EXPLOSION_SOUND, bullets[bullet])
                 score_value += 1
@@ -123,11 +126,8 @@ def main():
 
             screen.blit(enemies[i].load_sprite, enemies[i].get_position)
 
-        # Bullet Movement
-        bullets[bullet].move_limitations()
-
         # Permet de déplacer la balle dans le jeu
-        bullets[bullet].move(screen, hero.get_position[X])
+        bullets[bullet].move(screen, hero.get_position)
 
         screen.blit(hero.load_sprite, hero.get_position)
 
