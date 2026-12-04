@@ -78,7 +78,7 @@ def main():
     running = True
     while running:
 
-        CLOCK.tick(60)
+        CLOCK.tick(TICK)
         # RGB = Red, Green, Blue
         screen.fill((0, 255, 0))
         # Background Image
