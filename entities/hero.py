@@ -1,4 +1,3 @@
-from pygame.event import Event
 from entities.entity import Entity
 import pygame
 
